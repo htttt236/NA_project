@@ -43,5 +43,5 @@ for name in ["SOR", "CG", "PCG"]:
     ax[1].semilogy(range(len(histories[name])), histories[name], line[name], label=name)
 
 ax[1].legend()
-fig.savefig('fig_C10.png', dpi=300)
+fig.savefig('fig04_residual-histories(C10).png', dpi=300)
 plt.show()
