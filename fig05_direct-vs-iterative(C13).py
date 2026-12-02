@@ -8,10 +8,11 @@ rng = np.random.default_rng(seed=0)
 def measure_median_cholesky(n):
     m = (n-1)**2
     t = []
+    A = methods.make_banded_A(n)
     for i in range(3):
         b = rng.uniform(low=0, high=10, size=m)
         t0 = time.perf_counter()
-        L = methods.cholesky_decomposition(methods.make_banded_A(n))
+        L = methods.cholesky_decomposition(A)
         u = methods.solve_banded_cholesky(L, b)
         t1 = time.perf_counter()
         t.append(t1-t0)
@@ -23,14 +24,15 @@ def measure_median_it(func, n):
     for i in range(3):
         b = rng.uniform(low=0, high=10, size=m)
         t0 = time.perf_counter()
-        u, converged, history = func(b, n)
+        u, converged, history = func(b, n, maxit=10**8)
         t1 = time.perf_counter()
         t.append(t1-t0)
     return np.median(t)
 
-n_arr = np.array([8, 16, 32, 64, 128])
+n_arr = np.array([8, 16, 32, 64, 128, 256])
 t_cholesky = [];    t_sor = []
 t_cg = [];          t_pcg = []
+
 for n in n_arr:
     t_cholesky.append(measure_median_cholesky(n))
     t_sor.append(measure_median_it(methods.sor_rb, n))
@@ -56,10 +58,10 @@ for name, t in times.items():
 
 ref_n4 = t_cholesky[-1] * (n_arr/n_arr[-1])**4
 plt.loglog(n_arr, ref_n4, '--', label='$O(n^4)$')
-ref_n3 = t_sor[-1] * (n_arr/n_arr[-1])**3
-plt.loglog(n_arr, ref_n3, 'y--', label='$O(n^3)$')
-ref_n25 = t_pcg[-1] * (n_arr/n_arr[-1])**2.5
-plt.loglog(n_arr, ref_n25, '--', label='$O(n^2.5)$')
+ref_n3_sor = t_sor[-1] * (n_arr/n_arr[-1])**3
+plt.loglog(n_arr, ref_n3_sor, 'y--', label='$O(n^3)$')
+ref_n3_pcg = t_pcg[-1] * (n_arr/n_arr[-1])**3
+plt.loglog(n_arr, ref_n3_pcg, '--', label='$O(n^3)$')
 
 plt.xlabel('n')
 plt.ylabel('time')

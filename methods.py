@@ -14,14 +14,12 @@ def apply_A(u, n):
     _check_n_size(n)
 
     reshaped_u = u.reshape(n-1,n-1)         # (n-1) by (n-1) reshape
-    padded_u = np.pad(reshaped_u, 1)        # 0-padding
-    return (
-            4 * reshaped_u
-            - padded_u[1:-1, :-2]   #left
-            - padded_u[1:-1, 2:]    #right
-            - padded_u[:-2, 1:-1]   #up
-            - padded_u[2:, 1:-1]    #down
-        ).reshape(-1)
+    out = 4 * reshaped_u
+    out[1:, :]  -= reshaped_u[:-1, :]  # up
+    out[:-1, :] -= reshaped_u[1:, :]   # down
+    out[:, 1:]  -= reshaped_u[:, :-1]  # left
+    out[:, :-1] -= reshaped_u[:, 1:]   # right
+    return out.reshape(-1)
 
 def apply_dense_A(u, n):
     _check_n_size(n)
@@ -97,13 +95,12 @@ def solve_banded_cholesky(L, b):
 def jacobi(b, n, tol=1e-8, maxit=10**6):
     def apply_N(u, n):   
         reshaped_u = u.reshape(n-1, n-1)
-        padded_u = np.pad(reshaped_u, 1)
-        return (
-            padded_u[1:-1, :-2]     #left
-            + padded_u[1:-1, 2:]    #right
-            + padded_u[:-2, 1:-1]   #up
-            + padded_u[2:, 1:-1]    #down
-        ).reshape(-1)
+        out = np.zeros_like(reshaped_u)
+        out[1:, :]  += reshaped_u[:-1, :]  # up
+        out[:-1, :] += reshaped_u[1:, :]   # down
+        out[:, 1:]  += reshaped_u[:, :-1]  # left
+        out[:, :-1] += reshaped_u[:, 1:]   # right
+        return out.reshape(-1)
 
     _check_n_size(n)
 
