@@ -25,6 +25,18 @@ while w < 2.0:
         w = w_new
         i += 1
 
+w = 1.0
+i = 1
+print(f"{'w':>8} {'it':>10}")
+for it in iterations:
+    print(f"{w:>8.4f} {it:>10d}")
+    w_new = 1.0 + i*w_step
+    if w_new > w_opt and w < w_opt:
+        w = w_opt
+    else:
+        w = w_new
+        i += 1
+
 plt.plot(w_arr, iterations, '-o')
 plt.xlabel("Omega")
 plt.ylabel("iterations")

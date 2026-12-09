@@ -8,10 +8,11 @@ rng = np.random.default_rng(seed=0)
 def measure_median_cholesky(n):
     m = (n-1)**2
     t = []
+    A = methods.make_banded_A(n)
     for i in range(3):
         b = rng.uniform(low=0, high=10, size=m)
         t0 = time.perf_counter()
-        L = methods.cholesky_decomposition(methods.make_banded_A(n))
+        L = methods.cholesky_decomposition(A)
         u = methods.solve_banded_cholesky(L, b)
         t1 = time.perf_counter()
         t.append(t1-t0)
@@ -65,5 +66,5 @@ plt.loglog(n_arr, ref_n3_pcg, '--', label='$O(n^3)$')
 plt.xlabel('n')
 plt.ylabel('time')
 plt.legend()
-plt.savefig('fig05_direct-vs-iterative(C13).png', dpi=300)
+plt.savefig('fig06_direct-vs-iterative(C13).png', dpi=300)
 plt.show()

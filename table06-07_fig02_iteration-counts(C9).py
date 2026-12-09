@@ -48,6 +48,18 @@ line = {
     "PCG": 'kx--',
 }
 
+
+log_n = np.log(n_list)
+slopes = {}
+for name, it in iterations.items():
+    slope, intercept = np.polyfit(log_n, np.log(it), 1)
+    slopes[name] = slope
+
+print(f"{'method':<14} {'slope':>14} ")
+for name in iterations:
+    s = slopes[name]
+    print(f"{name:<14} {s:>14.4f}")
+
 for name, it in iterations.items():
     plt.loglog(n_list, it, line[name], label=name)
 
