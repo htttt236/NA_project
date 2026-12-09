@@ -66,5 +66,5 @@ ax2.grid(True, which="both", linestyle="--", alpha=0.4)
 ax2.legend()
 
 plt.tight_layout()
-plt.savefig("fig05_cg-vs-pcg.png", dpi=300)
+plt.savefig("fig05_cg-vs-pcg(C12).png", dpi=300)
 plt.show()
